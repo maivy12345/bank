@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Order Services — Step 1 | Offshore Company Corp</title>
+<link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo-mark"></div>
+    Offshore Company Corp
+  </div>
+  <div class="step-indicator">Step 1 of 3 — Choose a service</div>
+</header>
+
+<section class="hero">
+  <h1>What would you like to set up?</h1>
+  <p>Pick a service to get started. You can add more later from your dashboard.</p>
+</section>
+
+<div class="service-grid" id="serviceGrid">
+  <div class="service-card" data-service="singapore">
+    <div class="icon">🇸🇬</div>
+    <h3>Singapore Company</h3>
+    <p>Incorporate a private limited company in Singapore.</p>
+  </div>
+  <div class="service-card" data-service="hongkong">
+    <div class="icon">🇭🇰</div>
+    <h3>Hong Kong Company</h3>
+    <p>Set up a Hong Kong limited company for trade and holding.</p>
+  </div>
+  <div class="service-card" data-service="bvi">
+    <div class="icon">🌴</div>
+    <h3>BVI Company</h3>
+    <p>Register a British Virgin Islands offshore entity.</p>
+  </div>
+  <div class="service-card" data-service="us">
+    <div class="icon">🇺🇸</div>
+    <h3>US Company</h3>
+    <p>Form an LLC or C-Corp in the United States.</p>
+  </div>
+  <div class="service-card" data-service="uk">
+    <div class="icon">🇬🇧</div>
+    <h3>UK Company</h3>
+    <p>Incorporate a UK limited company.</p>
+  </div>
+
+  <!-- New unified entry point: previously scattered across business-accounts
+       and lp/global-banking-solutions with separate lead forms. -->
+  <div class="service-card featured" data-service="bank-account">
+    <div class="icon">🏦</div>
+    <span class="badge">Self-service setup</span>
+    <h3>Business Bank Account</h3>
+    <p>Open a multi-currency business account. Guided onboarding, no waiting for a callback.</p>
+  </div>
+
+  <div class="service-card" data-service="all">
+    <div class="icon">🌍</div>
+    <h3>All Jurisdictions</h3>
+    <p>Explore every jurisdiction we support.</p>
+  </div>
+</div>
+
+<div class="cta-row">
+  <button class="btn btn-primary" id="continueBtn" disabled>Continue</button>
+</div>
+
+<script>
+  const grid = document.getElementById('serviceGrid');
+  const continueBtn = document.getElementById('continueBtn');
+  let selected = null;
+
+  grid.addEventListener('click', (e) => {
+    const card = e.target.closest('.service-card');
+    if (!card) return;
+    grid.querySelectorAll('.service-card').forEach(c => c.classList.remove('selected'));
+    card.classList.add('selected');
+    selected = card.dataset.service;
+    continueBtn.disabled = false;
+    continueBtn.textContent = selected === 'bank-account' ? 'Continue to Business Account Setup' : 'Continue';
+  });
+
+  continueBtn.addEventListener('click', () => {
+    if (!selected) return;
+    if (selected === 'bank-account') {
+      // Unified entry point: routes straight into the self-service
+      // onboarding wizard instead of a lead-capture form.
+      window.location.href = 'bank-setup.html';
+    } else {
+      alert('Would continue to Step 2: Company Info for "' + selected + '" (out of scope for this prototype).');
+    }
+  });
+</script>
+
+</body>
+</html>

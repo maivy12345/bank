@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Business Account Setup | Offshore Company Corp</title>
+<link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo-mark"></div>
+    Business Account Setup
+  </div>
+  <div class="step-indicator" id="stepIndicator">Step 1 of 5 — Get started</div>
+</header>
+
+<div class="wizard-shell">
+
+  <!-- ================= SIDEBAR ================= -->
+  <nav class="wizard-sidebar" id="sidebar">
+    <div class="sidebar-group" data-group="0">
+      <div class="sidebar-group-title"><span class="dot"></span> Get started</div>
+    </div>
+
+    <div class="sidebar-group" data-group="1">
+      <div class="sidebar-group-title"><span class="dot"></span> Business profile</div>
+      <ul class="sidebar-sub">
+        <li data-step="1">Industry, products or services</li>
+        <li data-step="2">Website</li>
+        <li data-step="3">Monthly turnover &amp; markets</li>
+      </ul>
+    </div>
+
+    <div class="sidebar-group" data-group="2">
+      <div class="sidebar-group-title"><span class="dot"></span> Business owner</div>
+      <ul class="sidebar-sub">
+        <li data-step="4">List of business owners</li>
+        <li data-step="5">Applicant's identity</li>
+        <li data-step="6">ID verification</li>
+      </ul>
+    </div>
+
+    <div class="sidebar-group" data-group="3">
+      <div class="sidebar-group-title"><span class="dot"></span> Business details &amp; documents</div>
+      <ul class="sidebar-sub">
+        <li data-step="7">Business details</li>
+        <li data-step="8">Business documents</li>
+      </ul>
+    </div>
+
+    <div class="sidebar-group" data-group="4">
+      <div class="sidebar-group-title"><span class="dot"></span> Review &amp; submit</div>
+      <ul class="sidebar-sub">
+        <li data-step="9">Review your information</li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ================= MAIN ================= -->
+  <main class="wizard-main">
+
+    <!-- Step 0: Get started / country -->
+    <div class="step-panel active" data-step="0">
+      <div class="step-card">
+        <p class="step-intro">We're excited to have you on board. Help us understand and verify your business to activate your account.</p>
+
+        <div class="field">
+          <label for="country">Business registered in</label>
+          <select id="country">
+            <option value="">Please select your business registration country</option>
+            <option value="SG">Singapore</option>
+            <option value="HK">Hong Kong</option>
+            <option value="US">United States</option>
+            <option value="UK">United Kingdom</option>
+            <option value="CA">Canada</option>
+            <option value="AE">United Arab Emirates</option>
+            <option value="OTHER">Other / not listed</option>
+          </select>
+          <div class="hint">Ensure you've selected the correct country or region of business registration, as it can't be changed later.</div>
+        </div>
+
+        <div class="unsupported-box" id="unsupportedBox">
+          <p><strong>This jurisdiction isn't supported for self-service onboarding yet.</strong> No problem — one of our banking advisors can still set this up for you over a quick call.</p>
+          <button class="btn btn-secondary" id="talkAdvisorBtn" type="button">Talk to a banking advisor on WhatsApp</button>
+        </div>
+
+        <div class="upcoming">
+          <h4>Upcoming steps</h4>
+          <div class="upcoming-item">
+            <strong>Business profile</strong>
+            <span>Tell us about your industry, product, website and monthly turnover.</span>
+          </div>
+          <div class="upcoming-item">
+            <strong>Business owner</strong>
+            <span>Confirm and verify business owner(s) with government-issued ID.</span>
+          </div>
+          <div class="upcoming-item">
+            <strong>Business details &amp; documents</strong>
+            <span>Confirm entity type, business name, address, and upload incorporation documents.</span>
+          </div>
+        </div>
+
+        <div class="step-actions">
+          <span></span>
+          <button class="btn btn-primary" id="getStartedBtn" type="button">Get Started</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 1: Industry -->
+    <div class="step-panel" data-step="1">
+      <div class="step-card">
+        <p class="step-intro">What industry is your business in?</p>
+        <div class="field">
+          <label for="industry">Industry</label>
+          <select id="industry">
+            <option value="">Select an industry</option>
+            <option>E-commerce / Retail</option>
+            <option>Software / SaaS</option>
+            <option>Consulting / Professional services</option>
+            <option>Import / Export &amp; Trading</option>
+            <option>Financial services</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="products">Products or services</label>
+          <textarea id="products" rows="3" placeholder="Briefly describe what your business sells or does"></textarea>
+        </div>
+        <div class="step-actions">
+          <button class="btn btn-secondary" data-back>Back</button>
+          <button class="btn btn-primary" data-next>Next</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 2: Website -->
+    <div class="step-panel" data-step="2">
+      <div class="step-card">
+        <p class="step-intro">Add your website</p>
+        <div class="field">
+          <label for="website">Business website or online store</label>
+          <input type="text" id="website" placeholder="https://yourcompany.com" />
+          <div class="hint">Don't have one yet? A LinkedIn or social media page works too.</div>
+        </div>
+        <div class="step-actions">
+          <button class="btn btn-secondary" data-back>Back</button>
+          <button class="btn btn-primary" data-next>Next</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3: Monthly turnover / where you do business -->
+    <div class="step-panel" data-step="3">
+      <div class="step-card">
+        <p class="step-intro">Select where you do business</p>
+        <div class="field">
+          <label for="turnover">Expected monthly turnover</label>
+          <select id="turnover">
+            <option value="">Select a range</option>
+            <option>Under $10,000</option>
+            <option>$10,000 – $50,000</option>
+            <option>$50,000 – $200,000</option>
+            <option>Over $200,000</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="markets">Main countries you do business with</label>
+          <input type="text" id="markets" placeholder="e.g. Singapore, United States, Vietnam" />
+        </div>
+        <div class="step-actions">
+          <button class="btn btn-secondary" data-back>Back</button>
+          <button class="btn btn-primary" data-next>Next</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 4: List of business owners -->
+    <div class="step-panel" data-step="4">
+      <div class="step-card">
+        <p class="step-intro">List of business owners. Add anyone who owns 25% or more of the business, or has significant control.</p>
+        <div class="owner-list" id="ownerList"></div>
+        <div class="field">
+          <label for="ownerName">Full name</label>
+          <input type="text" id="ownerName" placeholder="As printed on government-issued ID" />
+        </div>
+        <button class="btn btn-secondary" id="addOwnerBtn" type="button">+ Add owner</button>
+        <div class="step-actions">
+          <button class="btn btn-secondary" data-back>Back</button>
+          <button class="btn btn-primary" data-next>Next</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 5: Applicant identity -->
+    <div class="step-panel" data-step="5">
+      <div class="step-card">
+        <p class="step-intro">Your personal details. Please provide the details exactly as printed on a government-issued ID.</p>
+        <div class="field">
+          <label for="applicantName">Full legal name</label>
+          <input type="text" id="applicantName" />
+        </div>
+        <div class="field">
+          <label for="applicantDob">Date of birth</label>
+          <input type="date" id="applicantDob" />
+        </div>
+        <div class="field">
+          <label for="applicantAddress">Residential address</label>
+          <input type="text" id="applicantAddress" />
+        </div>
+        <div class="step-actions">
+          <button class="btn btn-secondary" data-back>Back</button>
+          <button class="btn btn-primary" data-next>Next</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 6: ID verification -->
+    <div class="step-panel" data-step="6">
+      <div class="step-card">
+        <p class="step-intro">ID verification. All beneficiaries and directors need to be verified before proceeding further.</p>
+        <div class="field">
+          <label for="idType">ID document type</label>
+          <select id="idType">
+            <option value="">Select document type</option>
+            <option>Passport</option>
+            <option>National ID card</option>
+            <option>Driver's licence</option>
+          </select>
+        </div>
+        <div class="upload-box">Upload front &amp; back of your ID (or continue on mobile below)</div>
+        <div class="qr-panel">
+          <div class="qr-box"></div>
+          <p>Scan the QR code with your phone to take a live photo and continue verification on another device.</p>
+        </div>
+        <div class="step-actions">
+          <button class="btn btn-secondary" data-back>Back</button>
+          <button class="btn btn-primary" data-next>Next</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 7: Business details -->
+    <div class="step-panel" data-step="7">
+      <div class="step-card">
+        <p class="step-intro">Business details. Confirm the details, including entity type, business name, and address.</p>
+        <div class="field">
+          <label for="entityType">Entity type</label>
+          <select id="entityType">
+            <option value="company">Company</option>
+            <option value="partnership">Partnership</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="companyName">Registered business name</label>
+          <input type="text" id="companyName" />
+        </div>
+        <div class="field">
+          <label for="companyAddress">Registered business address</label>
+          <input type="text" id="companyAddress" />
+        </div>
+        <div class="step-actions">
+          <button class="btn btn-secondary" data-back>Back</button>
+          <button class="btn btn-primary" data-next>Next</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 8: Business documents -->
+    <div class="step-panel" data-step="8">
+      <div class="step-card">
+        <p class="step-intro" id="docsIntro">Upload your Articles of Incorporation and any supporting business documents.</p>
+        <div class="upload-box">Drag &amp; drop files here, or click to browse</div>
+        <div class="hint" style="margin-top:10px;">Accepted formats: PDF, JPG, PNG. Max 10MB per file.</div>
+        <div class="step-actions">
+          <button class="btn btn-secondary" data-back>Back</button>
+          <button class="btn btn-primary" data-next>Next</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 9: Review -->
+    <div class="step-panel" data-step="9">
+      <div class="step-card">
+        <p class="step-intro">Review your information. Please check everything is correct before submitting for activation.</p>
+        <div id="reviewContent"></div>
+        <div class="step-actions">
+          <button class="btn btn-secondary" data-back>Back</button>
+          <button class="btn btn-primary" id="submitBtn" type="button">Submit for activation</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 10: Success -->
+    <div class="step-panel" data-step="10">
+      <div class="success-panel">
+        <div class="success-icon">✓</div>
+        <h2>Application submitted</h2>
+        <p>We're reviewing your information now. You'll get an email once your business account is activated — usually within 1–2 business days.</p>
+        <a href="index.html" class="btn btn-primary">Back to Order Services</a>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="assets/wizard.js"></script>
+</body>
+</html>
